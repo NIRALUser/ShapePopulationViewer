@@ -25,7 +25,7 @@
 #include <QRect>
 #include <QSize>
 #include <QPoint>
-#include <QHash>
+#include <QMap>
 #include <QFileDialog>
 #include <QMessageBox>
 #include <sstream>
@@ -88,7 +88,7 @@ private:
    QSize viewSize;
    QPixmap *background;
    QPoint dragStart;
-   QHash<int, GradientArrow> m_arrows;
+   QMap<int, GradientArrow> m_arrows;
 };
 
 #endif

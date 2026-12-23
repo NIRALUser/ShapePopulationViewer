@@ -57,7 +57,7 @@ bool gradientWidgetQT::getAllColors(std::vector<colorPointStruct> * colorPointLi
       return false;
    }
 
-   QHashIterator<int, GradientArrow> it(m_arrows);
+   QMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -199,7 +199,7 @@ void gradientWidgetQT::addArrow(const QColor &color, qreal position, bool focus)
 
    if(arrow.hasFocus())
    {
-      QMutableHashIterator<int, GradientArrow> it(m_arrows);
+      QMutableMapIterator<int, GradientArrow> it(m_arrows);
       while(it.hasNext())
       {
          it.next();
@@ -228,7 +228,7 @@ void gradientWidgetQT::deleteFocusArrow()
    {
       return;
    }
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -265,7 +265,7 @@ void gradientWidgetQT::reset()
 //f-//////////////////////////////////////////////////////////////////////////
 void gradientWidgetQT::setFocusColor(const QColor &col)
 {
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -280,7 +280,7 @@ void gradientWidgetQT::setFocusColor(const QColor &col)
 
 const QColor gradientWidgetQT::getFocusColor()
 {
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -296,7 +296,7 @@ const QColor gradientWidgetQT::getFocusColor()
 
 void gradientWidgetQT::setFocusPosition(const qreal newPos)
 {
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -312,7 +312,7 @@ void gradientWidgetQT::setFocusPosition(const qreal newPos)
 
 qreal gradientWidgetQT::getFocusPosition()
 {
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -328,7 +328,7 @@ qreal gradientWidgetQT::getFocusPosition()
 void gradientWidgetQT::newFocusColor(const QColor &col, int index)
 {
 
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -375,7 +375,7 @@ void gradientWidgetQT::paintEvent(QPaintEvent *)
    QLinearGradient grad(gradStart, gradStop);
 
    QPen lastPen = painter.pen();
-   QHashIterator<int, GradientArrow> it(m_arrows);
+   QMapIterator<int, GradientArrow> it(m_arrows);
    while(it.hasNext())
    {
       it.next();
@@ -418,7 +418,7 @@ void gradientWidgetQT::mousePressEvent(QMouseEvent *Qevent)
    bool arrowSelected = false;
 
    dragStart = Qevent->pos();
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    it.toBack();
     while(it.hasPrevious())
     {
@@ -452,7 +452,7 @@ void gradientWidgetQT::mouseDoubleClickEvent(QMouseEvent *Qevent)
     bool arrowSelected = false;
 
     dragStart = Qevent->pos();
-    QMutableHashIterator<int, GradientArrow> it(m_arrows);
+    QMutableMapIterator<int, GradientArrow> it(m_arrows);
     it.toBack();
 
      while(it.hasPrevious())
@@ -476,7 +476,7 @@ void gradientWidgetQT::mouseDoubleClickEvent(QMouseEvent *Qevent)
 void gradientWidgetQT::mouseMoveEvent(QMouseEvent *Qevent)
 {
    if(!arrowMoving) return;
-   QMutableHashIterator<int, GradientArrow> it(m_arrows);
+   QMutableMapIterator<int, GradientArrow> it(m_arrows);
    int count = 0;
    while(it.hasNext())
    {

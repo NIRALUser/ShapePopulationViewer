@@ -72,11 +72,14 @@ endif()
 #-----------------------------------------------------------------------------
 
 set(_qt_version "5")
+if(${EXTENSION_NAME}_BUILD_SLICER_EXTENSION AND Slicer_REQUIRED_QT_VERSION VERSION_GREATER_EQUAL "6")
+  set(_qt_version "6")
+endif()
 set(ShapePopulationViewer_QT_VERSION ${_qt_version} CACHE STRING "Version of Qt to use")
-set_property(CACHE ShapePopulationViewer_QT_VERSION PROPERTY STRINGS 5)
+set_property(CACHE ShapePopulationViewer_QT_VERSION PROPERTY STRINGS 5 6)
 
 # Select VTK major version based on Qt version
-if(ShapePopulationViewer_QT_VERSION STREQUAL "5")
+if(ShapePopulationViewer_QT_VERSION MATCHES "^(5|6)$")
   set(ShapePopulationViewer_VTK_VERSION_MAJOR "8")
 else()
   message(FATAL_ERROR "error: Unsupported ShapePopulationViewer_QT_VERSION: ${ShapePopulationViewer_QT_VERSION}")

@@ -17,6 +17,7 @@
 class vtkMRMLModelNode;
 
 // QT
+#include <QActionGroup>
 #include <QWidget>
 #  include <QVTKOpenGLNativeWidget.h>
 class QActionGroup;
