@@ -105,7 +105,7 @@ void customizeColorMapByDirectionDialogQT::AxisColor()
 
         // Initialization of the 6 palettes
         QPalette pal;
-        pal.setColor(QPalette::Background, m_axisColor[i]);
+        pal.setColor(QPalette::Window, m_axisColor[i]);
         m_frameAxis[i]->setPalette( pal );
 
     }
@@ -154,7 +154,7 @@ void customizeColorMapByDirectionDialogQT::on_radioButton_sameColor_toggled(bool
         {
             int l = ( i + 3) % 6;
             QPalette pal;
-            pal.setColor(QPalette::Background, m_axisColor[i]);
+            pal.setColor(QPalette::Window, m_axisColor[i]);
             m_frameAxis[l]->setPalette( pal );
 
             m_axisColor[l] = m_axisColor[i];
@@ -190,7 +190,7 @@ void customizeColorMapByDirectionDialogQT::on_radioButton_complementaryColor_tog
         {
             int l = ( i + 3) % 6;
 
-            color = m_frameAxis[i]->palette().color(QPalette::Background);
+            color = m_frameAxis[i]->palette().color(QPalette::Window);
 
             int r;
             r = 255 - color.red();
@@ -208,7 +208,7 @@ void customizeColorMapByDirectionDialogQT::on_radioButton_complementaryColor_tog
             color.setGreen(g);
 
             QPalette pal;
-            pal.setColor(QPalette::Background, color);
+            pal.setColor(QPalette::Window, color);
             m_frameAxis[l]->setPalette( pal );
 
             axisColor[0] = (double)color.red()/255.0;
@@ -232,11 +232,11 @@ void customizeColorMapByDirectionDialogQT::on_radioButton_complementaryColor_tog
 void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusXAxis_clicked()
 {
     QColor color;
-    color = QColorDialog::getColor(ui->frame_plusXAxis->palette().color(QPalette::Background));
+    color = QColorDialog::getColor(ui->frame_plusXAxis->palette().color(QPalette::Window));
     if (color.isValid())
     {
         QPalette pal = ui->frame_plusXAxis->palette();
-        pal.setColor(QPalette::Background, color);
+        pal.setColor(QPalette::Window, color);
         ui->frame_plusXAxis->setPalette( pal );
 
         m_axisColor[2].setRed(color.red());
@@ -256,7 +256,7 @@ void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusXAxis_clicked(
             m_axisColor[5].setBlue(color.blue());
         }
 
-        pal.setColor(QPalette::Background, m_axisColor[5]);
+        pal.setColor(QPalette::Window, m_axisColor[5]);
         ui->frame_minusXAxis->setPalette( pal );
 
         double plusXcolor[3];
@@ -297,11 +297,11 @@ void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusXAxis_clicked(
 void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusYAxis_clicked()
 {
     QColor color;
-    color = QColorDialog::getColor(ui->frame_plusYAxis->palette().color(QPalette::Background));
+    color = QColorDialog::getColor(ui->frame_plusYAxis->palette().color(QPalette::Window));
     if (color.isValid())
     {
         QPalette pal = ui->frame_plusYAxis->palette();
-        pal.setColor(QPalette::Background, color);
+        pal.setColor(QPalette::Window, color);
         ui->frame_plusYAxis->setPalette( pal );
 
         m_axisColor[4].setRed(color.red());
@@ -321,7 +321,7 @@ void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusYAxis_clicked(
             m_axisColor[1].setBlue(color.blue());
         }
 
-        pal.setColor(QPalette::Background, m_axisColor[1]);
+        pal.setColor(QPalette::Window, m_axisColor[1]);
         ui->frame_minusYAxis->setPalette( pal );
 
         double plusXcolor[3];
@@ -362,11 +362,11 @@ void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusYAxis_clicked(
 void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusZAxis_clicked()
 {
     QColor color;
-    color = QColorDialog::getColor(ui->frame_plusZAxis->palette().color(QPalette::Background));
+    color = QColorDialog::getColor(ui->frame_plusZAxis->palette().color(QPalette::Window));
     if (color.isValid())
     {
         QPalette pal = ui->frame_plusZAxis->palette();
-        pal.setColor(QPalette::Background, color);
+        pal.setColor(QPalette::Window, color);
         ui->frame_plusZAxis->setPalette( pal );
 
         m_axisColor[0].setRed(color.red());
@@ -386,7 +386,7 @@ void customizeColorMapByDirectionDialogQT::on_pushButton_pick_plusZAxis_clicked(
             m_axisColor[3].setBlue(color.blue());
         }
 
-        pal.setColor(QPalette::Background, m_axisColor[3]);
+        pal.setColor(QPalette::Window, m_axisColor[3]);
         ui->frame_minusZAxis->setPalette( pal );
 
         double plusXcolor[3];
@@ -440,7 +440,7 @@ void customizeColorMapByDirectionDialogQT::on_pushButton_default_clicked()
     double axisColor[3] = {0.0,1.0,1.0};
     for(int i = 0; i < 6; i++)
     {
-        pal.setColor(QPalette::Background, m_axisColor[i]);
+        pal.setColor(QPalette::Window, m_axisColor[i]);
         m_frameAxis[i]->setPalette( pal );
 
         int l[6] = {1,0,2,1,0,2};
@@ -508,10 +508,10 @@ void customizeColorMapByDirectionDialogQT::updateAxisColor_value(axisColorStruct
         {
             // color of palette
             QPalette pal;
-            pal.setColor(QPalette::Background, m_axisColor[i]);
+            pal.setColor(QPalette::Window, m_axisColor[i]);
             m_frameAxis[i]->setPalette( pal );
 
-            pal.setColor(QPalette::Background, m_axisColor[l]);
+            pal.setColor(QPalette::Window, m_axisColor[l]);
             m_frameAxis[l]->setPalette( pal );
 
             // color of axis

@@ -68,6 +68,10 @@ if(ShapePopulationViewer_QT_VERSION VERSION_EQUAL "5")
   QT5_WRAP_UI(UISrcs ${UI_FILES})
   QT5_WRAP_CPP(MOCSrcs ${QT_WRAP} ${_moc_options})
   QT5_ADD_RESOURCES(QRCrcs ${QT_QRC_FILES})
+else()
+  qt6_wrap_ui(UISrcs ${UI_FILES})
+  qt6_wrap_cpp(MOCSrcs ${QT_WRAP} ${_moc_options})
+  qt6_add_resources(QRCrcs ${QT_QRC_FILES})
 endif()
 add_library(${LOCAL_PROJECT_NAME}Widget STATIC
   ${CXX_FILES}

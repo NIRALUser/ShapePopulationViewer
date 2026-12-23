@@ -148,11 +148,7 @@ ShapePopulationQT::ShapePopulationQT(QWidget* parent) : QWidget(parent)
     QStandardItemModel * model = new QStandardItemModel(0,2,this);
     tableView->setModel(model);
     tableView->setEditTriggers(QAbstractItemView::NoEditTriggers);
-#if (QT_VERSION >= QT_VERSION_CHECK(5, 0, 0))
     tableView->horizontalHeader()->setSectionResizeMode(QHeaderView::Fixed);
-#else
-    tableView->horizontalHeader()->setResizeMode(QHeaderView::Fixed);
-#endif
     tableView->setSelectionBehavior(QAbstractItemView::SelectRows);
 
     //Display
